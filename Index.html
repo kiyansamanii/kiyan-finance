@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>Kiyan Finance — Personal Money OS</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap");
+@font-face{font-family:VazirmatnLocal;src:local("Vazirmatn")}*{box-sizing:border-box}
+:root{--bg:#090b0d;--panel:#17191c;--panel2:#202226;--line:#393b3e;--text:#f4f1e8;--muted:#9a9a98;--gold:#f2f3f5;--green:#80d6a2;--red:#ff8589;--blue:#8ebeff}
+html[dir="rtl"] .app{direction:rtl}html[dir="rtl"] .top-actions{justify-self:end}html[dir="rtl"] .eyebrow,html[dir="rtl"] .balance,html[dir="rtl"] .account b,html[dir="rtl"] .txamount{text-align:right}html[dir="rtl"] .balance,html[dir="rtl"] .account b,html[dir="rtl"] .txamount{direction:rtl}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#343434 0,#111315 38%,#070809 100%);color:var(--text);font-family:"Inter","Estedad",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:520px;min-height:100vh;margin:auto;padding:20px 18px 104px;background:linear-gradient(180deg,#101214eF,#0c0e10f7);border-left:1px solid #ffffff08;border-right:1px solid #ffffff08;box-shadow:0 0 70px #0008}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:5px 0 22px;min-height:48px}.top-actions{display:flex;gap:7px;justify-self:start;align-items:center}.language-select{appearance:none;background:linear-gradient(145deg,#292b2e,#121416);border:1px solid #626a74;border-radius:20px;color:#f5f6f7;padding:7px 10px;font:700 10px Inter,sans-serif;letter-spacing:.5px;outline:none}.language-select option{background:#17191c;color:#f4f1e8}.brand{display:flex;align-items:center;gap:10px}.brand-centered{display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}.brand h1{font:800 15px "Inter",sans-serif;letter-spacing:1.3px;color:#f5f6f7;margin:0;text-shadow:0 0 16px #dfe2e633}.brand h1 span{color:#f7f4ec}.brand small{font:8px "Inter",sans-serif;color:#92918c;letter-spacing:1.25px;display:block}.top-mark svg{width:24px;height:24px;display:block}.account-icon svg,.market-star svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.top-mark{justify-self:end;color:#f0f2f4;font-size:19px;text-shadow:0 0 13px #dfe2e666}.iconbtn{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#292b2e,#121416);border:1px solid #414346;color:#f2f3f5;font-size:15px}
+.hero{position:relative;overflow:hidden;padding:20px 19px 15px;border-radius:23px;border:1px solid #66666a;background:linear-gradient(135deg,#353638,#1b1d20 48%,#151719);box-shadow:inset 0 1px 1px #ffffff30,0 16px 35px #0007}.hero:before{content:"";position:absolute;inset:-30% 20% auto -20%;height:160px;background:linear-gradient(130deg,#ffffff1b,transparent 65%);transform:rotate(-12deg);pointer-events:none}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.3px;color:#c5c4c0;direction:ltr;text-align:left}.balance-label{font-size:12px;color:#c8c6c1;margin-top:12px}.balance{font:800 clamp(31px,8vw,42px) Arial,sans-serif;color:#ffffff;text-shadow:0 0 18px #ffffff48;direction:ltr;text-align:left;margin:3px 0}.currency{font-size:11px;color:#aaa69b}.hero-change{display:flex;gap:10px;align-items:center;font-size:10px;color:#aaa;margin-top:4px}.hero-change .positive{color:var(--green)}.chart-wrap{margin-top:12px}.chart-wrap svg{width:100%;height:auto;display:block}.chart-labels{display:flex;justify-content:space-between;color:#aaa;font:11px Arial,sans-serif;margin-top:-3px}.chart-caption{text-align:center;color:#aaa;font-size:10px;margin-top:8px}.hero-foot{display:flex;gap:20px;margin-top:16px;padding-top:12px;border-top:1px solid #ffffff12;flex-wrap:wrap}.mini-stat{display:flex;align-items:center;gap:8px}.stat-ico{width:30px;height:30px;border-radius:50%;background:#ffffff12;display:grid;place-items:center;color:var(--gold)}.mini-stat small{display:block;color:#aaa;font-size:9px}.mini-stat b{font:12px Arial,sans-serif;display:block;text-align:left;margin-top:2px}.positive{color:var(--green)}.negative{color:var(--red)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.quick button{border:1px solid #55575a;background:linear-gradient(145deg,#303235,#17191c);border-radius:99px;color:#f5f6f7;padding:11px 8px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:inset 0 1px 1px #ffffff24,0 5px 14px #0005}.quick .qico{font-size:17px}.quick strong{font-size:12px}.quick .in{border-color:#555b64}.quick .out{border-color:#4b4b4b}
+.card{background:linear-gradient(140deg,#282a2d,#17191c);border:1px solid #484a4d;border-radius:18px;padding:13px;box-shadow:inset 0 1px 1px #ffffff17}.market-strip{display:flex;align-items:center;gap:11px;margin:12px 0 20px}.market-star{width:39px;height:39px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#606873,#272c33);color:#ffffff;font-size:20px}.market-copy{flex:1;min-width:0}.market-copy small{display:block;color:#aaa;font:9px Arial,sans-serif;letter-spacing:.6px}.market-copy b{display:block;font-size:12px;margin:2px 0}.market-copy span{font-size:10px;color:#9da09f}.market-spark{font-size:25px;color:#e9edf1;letter-spacing:-5px}.assets-section{margin:0 0 15px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 11px}.sectionhead h2{font-size:14px;margin:0}.sectionhead span{font-size:10px;color:var(--muted)}.sectionhead .ghost{padding:6px 9px}.accounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.account{border:1px solid #4b4d50;background:linear-gradient(145deg,#292b2e,#17191c);border-radius:17px;padding:12px;min-width:0;box-shadow:inset 0 1px 1px #ffffff13}.account-top{display:flex;justify-content:space-between;align-items:center;gap:5px}.account-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#ffffff12;color:#f5f6f7}.account small{color:#d2d0c9;font-size:10px}.account b{display:block;margin-top:10px;font:700 17px Arial,sans-serif;text-align:left;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.account .sub{font-size:9px;color:#a6a6a2;margin-top:4px}.account:after{content:"";display:block;width:70%;height:4px;border-radius:9px;background:linear-gradient(90deg,#ffffff,#aeb4bb);margin-top:10px;box-shadow:0 0 8px #dfe2e640}.add-account{border:1px dashed #666;background:#191b1e;color:#f2f3f5;border-radius:17px;min-height:105px;font-size:12px}
+.activity{display:flex;flex-direction:column;gap:8px}.tx{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #3b3e42;border-radius:14px;background:#1c1e21}.txico{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#ffffff0b;color:var(--gold);font-size:17px;flex-shrink:0}.txmain{min-width:0;flex:1}.txmain b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txmain small{color:var(--muted);font-size:9px}.txamount{font:12px Arial,sans-serif;font-weight:700;direction:ltr;white-space:nowrap}.txamount.in{color:var(--green)}.txamount.out{color:var(--red)}.txamount.transfer{color:var(--blue)}.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:11px}.tools{display:flex;gap:7px;flex-wrap:wrap}.tools button,.ghost{font-size:10px;border:1px solid #4a4c4f;background:#202226;color:#e7e9ec;border-radius:12px;padding:8px 10px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.filter{border:1px solid #45474a;background:#202226;color:#bbb;padding:6px 10px;border-radius:99px;font-size:10px}.filter.active{background:#e8ebef;color:#17130a;border-color:#e8ebef;font-weight:700}.history{margin-top:14px}.search{width:100%;border:1px solid #424448;background:#101214;color:var(--text);border-radius:12px;padding:10px 12px;outline:none;margin-bottom:9px}.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);display:flex;justify-content:space-around;align-items:center;padding:9px 5px max(10px,env(safe-area-inset-bottom));background:#0e1012ed;border-top:1px solid #383a3d;backdrop-filter:blur(16px)}.bottom-nav button{border:0;background:none;color:#85888b;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:50px}.bottom-nav button span{font-size:20px}.bottom-nav button.active{color:#f5f6f7;text-shadow:0 0 12px #e5e8ec77}.bottomnote{text-align:center;color:#6f7782;font-size:9px;margin:20px 0}.modalback{position:fixed;inset:0;background:#000b;backdrop-filter:blur(8px);z-index:20;display:none;align-items:flex-end;justify-content:center;padding:10px}.modalback.show{display:flex}.modal{width:min(100%,520px);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#292b2e,#141619);border:1px solid #55585c;border-radius:24px;padding:18px;box-shadow:0 25px 90px #000b;animation:rise .25s ease}@keyframes rise{from{transform:translateY(25px);opacity:0}to{transform:none;opacity:1}}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h3{margin:0;font-size:15px}.close{background:#33363a;border:0;color:white;border-radius:11px;width:33px;height:33px}.field{margin:11px 0}.field label{display:block;font-size:10px;color:#b8b8b3;margin-bottom:5px}.field input,.field select{width:100%;background:#111315;color:var(--text);border:1px solid #414448;border-radius:12px;padding:11px;outline:none}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.submit{width:100%;border:0;border-radius:13px;background:linear-gradient(120deg,#f5f6f7,#aeb5bd);color:#17130b;font-weight:800;padding:12px;margin-top:8px}.hint{font-size:9px;color:var(--muted);line-height:1.8}.toast{position:fixed;bottom:75px;left:50%;transform:translate(-50%,20px);background:#e8c77d;color:#18140b;padding:9px 15px;border-radius:99px;font-size:11px;font-weight:700;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.reportrow{display:flex;justify-content:space-between;border-bottom:1px solid #3a3d40;padding:9px 0;font-size:11px}.reportrow:last-child{border:0}.bar{height:7px;background:#303236;border-radius:20px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#858d98,#f5f6f7)}.danger{color:var(--red)}@media(max-width:370px){.app{padding-left:12px;padding-right:12px}.accounts{grid-template-columns:1fr}.balance{font-size:30px}}
+
+/* LIQUID GLASS — soft optical depth, rounded geometry */
+:root{--glass-edge:rgba(255,255,255,.17);--glass-hi:rgba(255,255,255,.10);--glass-low:rgba(255,255,255,.035)}
+body{background:radial-gradient(ellipse at 50% -12%,#34383d 0%,#111316 42%,#050607 100%)}
+.app{background:linear-gradient(155deg,rgba(30,32,35,.76),rgba(8,9,11,.84));backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%);border-inline:1px solid rgba(255,255,255,.055)}
+.hero,.card,.account,.tx,.modal,.bottom-nav,.iconbtn,.quick button,.tools button,.ghost,.filter,.add-account,.market-star,.stat-ico,.account-icon,.txico,.close,.search,.field input,.field select,.language-select{
+  backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+.hero{border-radius:34px;border:1px solid rgba(255,255,255,.19);background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 46%,rgba(0,0,0,.34));box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.035),0 22px 55px rgba(0,0,0,.42)}
+.hero:after{content:"";position:absolute;inset:1px;border-radius:33px;border:1px solid rgba(255,255,255,.035);pointer-events:none}
+.card,.account,.tx{border-radius:25px;border-color:rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 60%,rgba(0,0,0,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 12px 30px rgba(0,0,0,.2)}
+.quick button,.iconbtn,.ghost,.tools button,.filter,.add-account,.close,.language-select{border-color:rgba(255,255,255,.16);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 22px rgba(0,0,0,.22)}
+.quick button{border-radius:999px;min-height:48px}
+.iconbtn{width:42px;height:42px}
+.account{border-radius:24px;padding:15px}
+.tx{border-radius:19px}
+.market-star,.stat-ico,.account-icon,.txico{border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.035))}
+.bottom-nav{border:1px solid rgba(255,255,255,.15);border-bottom:0;border-radius:25px 25px 0 0;background:rgba(17,19,22,.72);box-shadow:0 -12px 35px rgba(0,0,0,.3)}
+.modalback{backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%)}
+.modal{border-radius:30px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(53,56,60,.94),rgba(15,17,20,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 25px 90px #000b}
+.field input,.field select,.search{border-radius:17px;background:rgba(5,6,8,.52);border-color:rgba(255,255,255,.14)}
+.submit{border-radius:999px;min-height:48px;box-shadow:0 7px 22px rgba(255,255,255,.10),inset 0 1px 0 #fff}
+button{transition:transform .16s ease,filter .16s ease,background .16s ease,box-shadow .16s ease}
+button:active{transform:scale(.965);filter:brightness(1.16)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid rgba(235,240,246,.7);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top top-premium">
+ <div class="top-actions">
+  <select id="languageSelect" class="language-select" aria-label="Choose language" onchange="setLanguage(this.value)"><option value="en">EN</option><option value="fa">فا</option></select>
+  <button class="iconbtn" title="Backup" aria-label="Backup" onclick="exportAll()">↥</button>
+ </div>
+ <div class="brand brand-centered">
+  <h1>KIYAN <span>FINANCE</span></h1>
+  <small>PERSONAL FINANCE DASHBOARD</small>
+ </div>
+ <div class="top-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2.8 19.2 12.8 29.2 16 19.2 19.2 16 29.2 12.8 19.2 2.8 16 12.8 12.8Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">CURRENT PORTFOLIO BALANCE</div>
+ <div class="balance-label">Total account balance</div>
+ <div class="balance" id="totalBalance">۰</div><div class="currency">IRR</div>
+ <div class="hero-change"><span class="positive">● FINANCIAL STATUS</span><span id="monthNet">Based on this month’s activity</span></div>
+ <div class="chart-wrap">
+  <svg viewBox="0 0 620 190" role="img" aria-label="نمودار نمایشی موجودی">
+   <defs><linearGradient id="goldArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8c66f" stop-opacity=".28"/><stop offset="1" stop-color="#e8c66f" stop-opacity="0"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <path d="M8 145 C65 137 72 92 135 104 S210 145 260 95 S340 42 390 67 S475 118 520 66 S575 35 612 12 L612 180 L8 180Z" fill="url(#goldArea)"/>
+   <path d="M8 145 C65 137 72 92 135 104 S210 145 260 95 S340 42 390 67 S475 118 520 66 S575 35 612 12" fill="none" stroke="#f4f6f8" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+   <circle cx="260" cy="95" r="7" fill="#18191a" stroke="#ffffff" stroke-width="3"/><circle cx="390" cy="67" r="7" fill="#18191a" stroke="#ffffff" stroke-width="3"/>
+  </svg>
+  <div class="chart-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
+  <div class="chart-caption">PORTFOLIO PERFORMANCE · OVERVIEW</div>
+ </div>
+ <div class="hero-foot">
+  <div class="mini-stat"><div class="stat-ico">↗</div><div><small>MONTHLY INCOME</small><b class="positive" id="monthIncome">۰</b></div></div>
+  <div class="mini-stat"><div class="stat-ico">↘</div><div><small>MONTHLY EXPENSES</small><b class="negative" id="monthExpense">۰</b></div></div>
+ </div>
+</section>
+<section class="quick">
+ <button class="in" onclick="openTx('income')"><span class="qico">↗</span><strong>＋ INCOME</strong></button>
+ <button class="out" onclick="openTx('expense')"><span class="qico">↘</span><strong>− EXPENSE</strong></button>
+</section>
+<section class="market-strip card">
+ <div class="market-star"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23 12 16l4 4 11-12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 8h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="market-copy"><small>FINANCIAL INSIGHTS</small><b>Cash flow overview</b><span id="marketLine">Your recorded income and expenses this month</span></div><div class="market-spark">⌁⌁⌁</div>
+</section>
+<section class="assets-section">
+ <div class="sectionhead"><h2>◈ MY ACCOUNTS</h2><button class="ghost" onclick="openAccount()">＋ NEW ACCOUNT</button></div>
+ <div class="accounts" id="accounts"></div>
+</section>
+<section class="card" style="margin-top:14px">
+ <div class="sectionhead"><h2>✧ MONTHLY OVERVIEW</h2><span id="monthLabel"></span></div>
+ <div id="overview"></div>
+</section>
+<section class="card history">
+ <div class="sectionhead"><h2>⌁ RECENT TRANSACTIONS</h2><span id="txCount">0 transactions</span></div>
+ <input class="search" id="search" placeholder="Search descriptions or categories..." oninput="renderTx()">
+ <div class="filters"><button class="filter active" data-filter="all" onclick="setFilter('all',this)">All</button><button class="filter" data-filter="income" onclick="setFilter('income',this)">Income</button><button class="filter" data-filter="expense" onclick="setFilter('expense',this)">Expenses</button><button class="filter" data-filter="transfer" onclick="setFilter('transfer',this)">Transfers</button></div>
+ <div class="activity" id="transactions"></div>
+</section>
+<section class="card" style="margin-top:14px">
+ <div class="sectionhead"><h2>⚙ TOOLS & DATA</h2><span>DATA MANAGEMENT</span></div>
+ <div class="tools">
+  <button class="ghost" onclick="openAccount()">＋ NEW ACCOUNT</button>
+  <button class="ghost" onclick="exportAll()">⇩ Export CSV</button>
+  <button class="ghost" onclick="document.getElementById('importFile').click()">⇧ Import CSV</button>
+  <button class="ghost" onclick="showReport()">◫ Monthly report</button>
+  <button class="ghost danger" onclick="confirmReset()">Clear all data</button>
+  <input id="importFile" type="file" accept=".csv,text/csv" multiple class="hidden" onchange="importCSV(event)">
+ </div>
+ <p class="hint">Your data is stored in this browser on this device. Export CSV backups regularly. Never upload real financial data to a public GitHub repository.</p>
+</section>
+<div class="bottomnote">DESIGNED FOR CLARITY · BUILT FOR CONSISTENCY · KIYAN FINANCE</div>
+</div>
+
+<nav class="bottom-nav">
+ <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'});navActive(this)"><span>▦</span>خانه</button>
+ <button onclick="document.querySelector('.assets-section').scrollIntoView({behavior:'smooth'});navActive(this)"><span>◇</span>Account‌ها</button>
+ <button onclick="showReport();navActive(this)"><span>⌁</span>گزارش</button>
+ <button onclick="document.querySelector('.history').scrollIntoView({behavior:'smooth'});navActive(this)"><span>◷</span>تراکنش‌ها</button>
+ <button onclick="document.querySelector('.tools').scrollIntoView({behavior:'smooth'});navActive(this)"><span>○</span>ابزارها</button>
+</nav>
+<div class="modalback" id="txModal" onclick="backdropClose(event,'txModal')"><div class="modal">
+ <div class="modalhead"><h3 id="txTitle">New transaction</h3><button class="close" onclick="closeModal('txModal')">×</button></div>
+ <form id="txForm" onsubmit="saveTx(event)">
+  <input type="hidden" id="txType">
+  <div class="field"><label>مبلغ (IRR)</label><input id="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="مثلاً ۱۵۰۰۰۰" required></div>
+  <div class="field" id="accountField"><label id="accountLabel">Account</label><select id="account" required></select></div>
+  <div class="field hidden" id="toField"><label>به Account</label><select id="toAccount"></select></div>
+  <div class="twocol"><div class="field"><label>Category</label><select id="category"></select></div><div class="field"><label>Jalali date</label><input id="date" type="text" required placeholder="۱۴۰۵/۰۱/۰۱"></div></div>
+  <div class="field"><label>Description (optional)</label><input id="description" maxlength="90" placeholder="مثلاً خرید کتاب یا دریافت پول"></div>
+  <button class="submit" type="submit">Save transaction</button>
+ </form>
+</div></div>
+
+<div class="modalback" id="accountModal" onclick="backdropClose(event,'accountModal')"><div class="modal">
+ <div class="modalhead"><h3>ساخت Account جدید</h3><button class="close" onclick="closeModal('accountModal')">×</button></div>
+ <form onsubmit="saveAccount(event)">
+  <div class="field"><label>نام Account</label><input id="newAccountName" maxlength="30" placeholder="مثلاً کارت بانک..." required></div>
+  <div class="field"><label>نوع Account</label><select id="newAccountType"><option value="card">Bank card</option><option value="cash">Cash</option><option value="saving">Savings</option><option value="other">Other</option></select></div>
+  <div class="field"><label>موجودی اولیه (IRR)</label><input id="openingBalance" type="number" min="0" step="1" inputmode="numeric" value="0" required></div>
+  <button class="submit">ایجاد Account</button>
+ </form>
+</div></div>
+
+<div class="modalback" id="reportModal" onclick="backdropClose(event,'reportModal')"><div class="modal">
+ <div class="modalhead"><h3>Monthly financial report</h3><button class="close" onclick="closeModal('reportModal')">×</button></div><div id="reportContent"></div>
+ <button class="submit" onclick="closeModal('reportModal')">Close</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='kiyan_finance_pro_v1';
+let lang=localStorage.getItem('kiyan_finance_language')||'en';
+const words={
+ en:{currency:'IRR',balance:'Total account balance',status:'● FINANCIAL STATUS',net:'Net this month: ',income:'Income',expense:'Expenses',transfer:'Transfer',accounts:'Accounts',newAccount:'＋ New account',addAccount:'＋ Add account',cash:'Cash',card:'Bank card',saving:'Savings',other:'Other',monthNet:'Net this month',empty:'No transactions yet.<br>Add your first income or expense.',search:'Search descriptions or categories...',all:'All',transactions:'transactions',incomeThis:'MONTHLY INCOME',expenseThis:'MONTHLY EXPENSES',overviewIncome:'Income',overviewExpense:'Expenses',save:'Save transaction',create:'Create account',to:'To account',fromIncome:'Deposit to account',fromExpense:'Pay from account',fromTransfer:'Transfer from account',incomeTitle:'＋ Add income',expenseTitle:'↘ Add expense',transferTitle:'⇄ Transfer between accounts',received:'Received',gift:'Gift',salary:'Salary',sale:'Sale',otherIncome:'Other income',food:'Food',cafe:'Cafe & dining',transport:'Transport',education:'Education',shopping:'Shopping',fun:'Entertainment',bills:'Bills & services',otherExpense:'Other expense',internal:'Internal transfer',needAccount:'Create an account first',invalidAmount:'Enter a valid amount',invalidDate:'Enter date as YYYY/MM/DD',sameAccount:'Source and destination must differ',insufficient:'Insufficient account balance',saved:'Transaction saved ✓',created:'Account created ✓',noExport:'There is no data to export yet',exported:'CSV files are ready',badCsv:'Unrecognized CSV format',imported:'Import completed ✓',readFail:'Could not read the file',reportIncome:'Total income',reportExpense:'Total expenses',reportNet:'Net balance',byCategory:'Expenses by category',noExpenses:'No expenses recorded this month.',reportBasis:'Based on transactions recorded this month.',resetAsk:'Delete all accounts and transactions from this browser? Export CSV first.',cleared:'Data cleared',accountType:'Account type',accountBalance:'Balance',monthlyCash:'Monthly cash flow',tools:'TOOLS & DATA',dataManagement:'DATA MANAGEMENT'},
+ fa:{currency:'تومان',balance:'مجموع موجودی حساب‌ها',status:'● وضعیت مالی',net:'خالص ماه: ',income:'درآمد',expense:'هزینه',transfer:'انتقال',accounts:'حساب‌ها',newAccount:'＋ حساب جدید',addAccount:'＋ افزودن حساب',cash:'نقدی',card:'کارت بانکی',saving:'پس‌انداز',other:'سایر',monthNet:'خالص ماه',empty:'هنوز تراکنشی ثبت نشده است.<br>اولین درآمد یا هزینه‌ات را ثبت کن.',search:'جست‌وجو در توضیحات یا دسته‌بندی...',all:'همه',transactions:'تراکنش',incomeThis:'درآمد این ماه',expenseThis:'هزینه این ماه',overviewIncome:'درآمد',overviewExpense:'هزینه',save:'ثبت نهایی تراکنش',create:'ایجاد حساب',to:'به حساب',fromIncome:'واریز به حساب',fromExpense:'پرداخت از حساب',fromTransfer:'انتقال از حساب',incomeTitle:'＋ ثبت درآمد',expenseTitle:'↗ ثبت هزینه',transferTitle:'⇄ انتقال بین حساب‌ها',received:'دریافتی',gift:'هدیه',salary:'حقوق و دستمزد',sale:'فروش',otherIncome:'سایر درآمد',food:'خوراکی',cafe:'کافه و رستوران',transport:'حمل‌ونقل',education:'آموزش',shopping:'خرید',fun:'تفریح',bills:'قبض و خدمات',otherExpense:'سایر هزینه',internal:'انتقال داخلی',needAccount:'اول یک حساب بساز',invalidAmount:'مبلغ معتبر وارد کن',invalidDate:'تاریخ را مثل ۱۴۰۵/۰۱/۰۱ وارد کن',sameAccount:'حساب مبدأ و مقصد باید متفاوت باشند',insufficient:'موجودی حساب کافی نیست',saved:'تراکنش ثبت شد ✓',created:'حساب ساخته شد ✓',noExport:'هنوز داده‌ای برای خروجی وجود ندارد',exported:'دو فایل CSV آماده شد',badCsv:'ساختار فایل CSV شناخته نشد',imported:'بازیابی انجام شد ✓',readFail:'خواندن فایل ناموفق بود',reportIncome:'کل درآمد',reportExpense:'کل هزینه',reportNet:'مانده خالص',byCategory:'هزینه‌ها بر اساس دسته',noExpenses:'هزینه‌ای برای این ماه ثبت نشده.',reportBasis:'این گزارش بر اساس تراکنش‌های ثبت‌شده در ماه جاری است.',resetAsk:'تمام حساب‌ها و تراکنش‌های این مرورگر پاک شوند؟ قبلش خروجی CSV بگیر.',cleared:'داده‌ها پاک شدند',accountType:'نوع حساب',accountBalance:'موجودی',monthlyCash:'گردش مالی ماه',tools:'ابزارها و داده‌ها',dataManagement:'کنترل اطلاعات'}
+};
+function tr(k){return words[lang][k]||words.en[k]||k}
+const cats={income:['received','gift','salary','sale','otherIncome'],expense:['food','cafe','transport','education','shopping','fun','bills','otherExpense']};
+let db=loadDB(),filter='all';
+function setLanguage(next){lang=next==='fa'?'fa':'en';localStorage.setItem('kiyan_finance_language',lang);document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.getElementById('languageSelect').value=lang;applyStaticLanguage();render();}
+function applyStaticLanguage(){const fa=lang==='fa';const map=[['.balance-label','balance'],['.hero-change .positive','status'],['.hero-foot .mini-stat:nth-child(1) small','incomeThis'],['.hero-foot .mini-stat:nth-child(2) small','expenseThis'],['.quick .in strong','income'],['.quick .out strong','expense'],['.market-copy b','monthlyCash'],['.assets-section .sectionhead h2','accounts'],['.assets-section .sectionhead .ghost','newAccount'],['.app > section:nth-of-type(4) .sectionhead h2','monthlyCash'],['.history .sectionhead h2','transactions'],['.bottomnote','bottomnote']];map.forEach(([sel,key])=>{let el=document.querySelector(sel);if(el)el.textContent=tr(key)});
+ document.querySelector('.eyebrow').textContent=fa?'مجموع موجودی حساب‌ها':'CURRENT PORTFOLIO BALANCE';document.querySelector('.currency').textContent=tr('currency');document.querySelector('.chart-labels').innerHTML=fa?'<span>فروردین</span><span>اردیبهشت</span><span>خرداد</span><span>تیر</span>':'<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>';
+ document.querySelector('.market-copy small').textContent='FINANCIAL INSIGHTS';document.querySelector('.chart-caption').textContent='PORTFOLIO PERFORMANCE · OVERVIEW';
+ document.querySelector('.history .sectionhead span').textContent=tr('transactions');document.getElementById('search').placeholder=tr('search');document.querySelectorAll('.filters .filter').forEach((b,i)=>b.textContent=[tr('all'),tr('income'),tr('expense'),tr('transfer')][i]);
+ document.querySelector('.bottomnote').textContent=fa?'برای شفافیت طراحی شده · برای استمرار ساخته شده · کیان فایننس':'DESIGNED FOR CLARITY · BUILT FOR CONSISTENCY · KIYAN FINANCE';
+ const toolHead=document.querySelector('.tools').previousElementSibling; if(toolHead){toolHead.querySelector('h2').textContent='⚙ '+tr('tools');toolHead.querySelector('span').textContent=tr('dataManagement')}
+ const toolBtns=document.querySelectorAll('.tools button');['＋ '+tr('newAccount').replace('＋ ',''),'⇩ Export CSV','⇧ Import CSV','◫ Monthly report','Clear all data'].forEach((x,i)=>{if(toolBtns[i])toolBtns[i].textContent=fa?['＋ حساب جدید','⇩ خروجی CSV','⇧ بازیابی CSV','◫ گزارش ماهانه','پاک‌سازی داده‌ها'][i]:x});
+ document.querySelector('.tools + .hint').textContent=fa?'اطلاعات در حافظه مرورگر همین دستگاه ذخیره می‌شود. برای جلوگیری از ازدست‌رفتن داده‌ها، مرتب خروجی CSV بگیر. فایل‌های واقعی مالی را در مخزن عمومی GitHub قرار نده.':'Your data is stored in this browser on this device. Export CSV backups regularly. Never upload real financial data to a public GitHub repository.';
+ document.querySelectorAll('.bottom-nav button').forEach((b,i)=>b.lastChild.textContent=['Home','Accounts','Reports','Activity','Tools'][i] && (fa?['خانه','حساب‌ها','گزارش','تراکنش‌ها','ابزارها'][i]:['Home','Accounts','Reports','Activity','Tools'][i]));
+ document.querySelector('#txModal .modalhead h3').textContent=fa?'ثبت تراکنش':'New transaction';document.querySelector('#txModal label[for="amount"]');
+ const labels=document.querySelectorAll('#txForm label');const enLabels=['Amount (IRR)','Account','To account','Category','Jalali date','Description (optional)'];const faLabels=['مبلغ (تومان)','حساب','به حساب','دسته‌بندی','تاریخ شمسی','توضیحات (اختیاری)'];labels.forEach((l,i)=>l.textContent=(fa?faLabels:enLabels)[i]||l.textContent);
+ document.querySelector('#txForm .submit').textContent=tr('save');document.querySelector('#accountModal .modalhead h3').textContent=fa?'ساخت حساب جدید':'Create account';const al=document.querySelectorAll('#accountModal label');al[0].textContent=fa?'نام حساب':'Account name';al[1].textContent=fa?'نوع حساب':'Account type';al[2].textContent=fa?'موجودی اولیه (تومان)':'Opening balance (IRR)';document.querySelector('#accountModal .submit').textContent=tr('create');const typeOptions=document.querySelectorAll('#newAccountType option');['card','cash','saving','other'].forEach((k,i)=>{if(typeOptions[i])typeOptions[i].textContent=tr(k)});document.getElementById('newAccountName').placeholder=fa?'مثلاً کارت بانک...':'e.g. Main bank card';document.getElementById('amount').placeholder=fa?'مثلاً ۱۵۰۰۰۰':'e.g. 150000';document.getElementById('date').placeholder=fa?'۱۴۰۵/۰۱/۰۱':'1405/01/01';document.getElementById('description').placeholder=fa?'مثلاً خرید کتاب یا دریافت پول':'e.g. Book purchase or payment received';document.querySelector('#reportModal .modalhead h3').textContent=fa?'گزارش مالی ماه':'Monthly financial report';document.querySelector('#reportModal .submit').textContent=fa?'بستن':'Close';
+}
+function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{accounts:[],transactions:[]}}catch(e){return{accounts:[],transactions:[]}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));}
+function fa(n){return Number(n||0).toLocaleString(lang==='fa'?'fa-IR':'en-US')}
+function money(n){return fa(Math.round(n||0))}
+function jdate(d=new Date()){let p=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);let o={};p.forEach(x=>o[x.type]=x.value);return `${o.year}/${o.month}/${o.day}`}
+function todayFa(){return jdate()}
+function currentMonth(){return jdate().slice(0,7)}
+function id(){return 'KF'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function sumBalance(a){return Number(a.opening||0)+db.transactions.filter(t=>t.status!=='void').reduce((s,t)=>{if(t.type==='income'&&t.account===a.id)return s+Number(t.amount);if(t.type==='expense'&&t.account===a.id)return s-Number(t.amount);if(t.type==='transfer'&&t.to===a.id)return s+Number(t.amount);if(t.type==='transfer'&&t.account===a.id)return s-Number(t.amount);return s},0)}
+function totals(){return db.accounts.reduce((s,a)=>s+sumBalance(a),0)}
+function monthTx(){return db.transactions.filter(t=>t.status!=='void'&&t.date.startsWith(currentMonth()))}
+function render(){
+ document.getElementById('totalBalance').textContent=money(totals());let m=monthTx(),inc=m.filter(t=>t.type==='income').reduce((s,t)=>s+ +t.amount,0),out=m.filter(t=>t.type==='expense').reduce((s,t)=>s+ +t.amount,0);
+ document.getElementById('monthIncome').textContent=money(inc);document.getElementById('monthExpense').textContent=money(out);document.getElementById('monthNet').textContent=tr('net')+money(inc-out)+' '+tr('currency');document.getElementById('marketLine').textContent=tr('income')+' '+money(inc)+' · '+tr('expense')+' '+money(out)+' '+tr('currency');document.getElementById('monthLabel').textContent=currentMonth().replaceAll('/',' / ');
+ const icons={card:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>',cash:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/></svg>',saving:'<svg viewBox="0 0 24 24"><path d="M12 3 20 8v8l-8 5-8-5V8Z"/><path d="M8 12h8M12 8v8"/></svg>',other:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8M12 8v8"/></svg>'};document.getElementById('accounts').innerHTML=db.accounts.map(a=>`<div class="account"><div class="account-top"><span class="account-icon">${icons[a.type]||'◈'}</span><small>${escapeHtml(a.name)}</small></div><b>${money(sumBalance(a))}</b><div class="sub">${tr('currency')} · ${tr(a.type)}</div></div>`).join('')+`<button class="add-account" onclick="openAccount()">${tr('addAccount')}</button>`;
+ const max=Math.max(out,inc,1);document.getElementById('overview').innerHTML=`<div class="reportrow"><span>${tr('overviewIncome')}</span><b class="positive">${money(inc)} ${tr('currency')}</b></div><div class="bar"><i style="width:${inc/max*100}%"></i></div><div class="reportrow"><span>${tr('overviewExpense')}</span><b class="negative">${money(out)} ${tr('currency')}</b></div><div class="bar"><i style="width:${out/max*100}%;background:linear-gradient(90deg,#873d49,#ff8a8e)"></i></div><div class="reportrow"><span>${tr('monthNet')}</span><b>${money(inc-out)} ${tr('currency')}</b></div>`;
+ document.getElementById('txCount').textContent=fa(db.transactions.filter(t=>t.status!=='void').length)+' '+tr('transactions');renderTx();}
+function renderTx(){let q=(document.getElementById('search')?.value||'').trim().toLowerCase();let list=[...db.transactions].filter(t=>t.status!=='void'&&(filter==='all'||t.type===filter)&&(!q||(`${t.description} ${t.category} ${t.date}`).toLowerCase().includes(q))).sort((a,b)=>b.created-a.created).slice(0,80);let el=document.getElementById('transactions');if(!list.length){el.innerHTML='<div class="empty">'+tr('empty')+'</div>';return}el.innerHTML=list.map(t=>{let ico=t.type==='income'?'↙':t.type==='expense'?'↗':'⇄',cl=t.type,sign=t.type==='income'?'+':t.type==='expense'?'−':'⇄',a=db.accounts.find(x=>x.id===t.account),to=db.accounts.find(x=>x.id===t.to);return `<div class="tx"><div class="txico">${ico}</div><div class="txmain"><b>${escapeHtml(t.description||t.category||tr('transactions'))}</b><small>${escapeHtml(t.date)} · ${escapeHtml(t.category|| (a?.name||tr('transfer'))+(to?' ← '+to.name:''))}</small></div><div class="txamount ${cl}">${sign}${money(t.amount)}</div></div>`}).join('')}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setFilter(f,b){filter=f;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderTx()}
+function openTx(type){
+ if(!db.accounts.length){toast('اول یک Account بساز');openAccount();return}
+ document.getElementById('txForm').reset();document.getElementById('txType').value=type;document.getElementById('date').value=todayFa();
+ const title={income:'＋ ثبت Income',expense:'↗ ثبت Expenses',transfer:'⇄ Transfers بین Account‌ها'};document.getElementById('txTitle').textContent=title[type];
+ let accs=db.accounts.map(a=>`<option value="${a.id}">${escapeHtml(a.name)} — ${money(sumBalance(a))}</option>`).join('');
+ document.getElementById('account').innerHTML=accs;document.getElementById('toAccount').innerHTML=accs;
+ document.getElementById('toField').classList.toggle('hidden',type!=='transfer');
+ document.getElementById('accountLabel').textContent=type==='income'?'واریز به Account':type==='expense'?'پرداخت از Account':'Transfers از Account';
+ let options=type==='income'?cats.income:type==='expense'?cats.expense:['Transfers داخلی'];document.getElementById('category').innerHTML=options.map(x=>`<option>${x}</option>`).join('');
+ document.getElementById('txModal').classList.add('show');setTimeout(()=>document.getElementById('amount').focus(),200);
+}
+function saveTx(e){e.preventDefault();let type=document.getElementById('txType').value,amount=Number(document.getElementById('amount').value),account=document.getElementById('account').value,to=document.getElementById('toAccount').value,date=document.getElementById('date').value.trim();
+ if(!Number.isSafeInteger(amount)||amount<=0){toast(tr('invalidAmount'));return}if(!/^\d{4}\/\d{2}\/\d{2}$/.test(date)){toast(tr('invalidDate'));return}
+ if(type==='transfer'){if(account===to){toast('Account مبدأ و مقصد باید متفاوت باشند');return}if(sumBalance(db.accounts.find(a=>a.id===account))<amount){toast('موجودی Account مبدأ کافی نیست');return}}
+ if(type==='expense'&&sumBalance(db.accounts.find(a=>a.id===account))<amount){toast('موجودی این Account کافی نیست');return}
+ db.transactions.push({id:id(),type,amount,account,to:type==='transfer'?to:'',category:document.getElementById('category').value,description:document.getElementById('description').value.trim(),date,status:'active',created:Date.now()});persist();closeModal('txModal');render();toast(tr('saved'))}
+function openAccount(){document.getElementById('accountModal').classList.add('show');setTimeout(()=>document.getElementById('newAccountName').focus(),150)}
+function saveAccount(e){e.preventDefault();let name=document.getElementById('newAccountName').value.trim(),opening=Number(document.getElementById('openingBalance').value);if(!name||!Number.isSafeInteger(opening)||opening<0)return;db.accounts.push({id:id(),name,type:document.getElementById('newAccountType').value,opening});persist();closeModal('accountModal');render();toast('Account ساخته شد ✓')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
+function navActive(el){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function csvEscape(v){let s=String(v??'');return '"'+s.replace(/"/g,'""')+'"'}
+function download(name,content){let blob=new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function exportAll(){if(!db.accounts.length&&!db.transactions.length){toast(tr('noExport'));return}let ac='account_id,name,type,opening_balance\n'+db.accounts.map(a=>[a.id,a.name,a.type,a.opening].map(csvEscape).join(',')).join('\n');let tx='id,date,type,amount,account_id,to_account_id,category,description,status,created_at\n'+db.transactions.map(t=>[t.id,t.date,t.type,t.amount,t.account,t.to,t.category,t.description,t.status,t.created].map(csvEscape).join(',')).join('\n');download('kiyan_accounts.csv',ac);setTimeout(()=>download('kiyan_transactions.csv',tx),350);toast(tr('exported'))}
+function parseCSV(text){let rows=[],row=[],v='',q=false;for(let i=0;i<text.length;i++){let c=text[i],n=text[i+1];if(c==='"'&&q&&n==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(v);if(row.some(x=>x!==''))rows.push(row);row=[];v=''}else v+=c}row.push(v);if(row.some(x=>x!==''))rows.push(row);return rows}
+async function importCSV(e){let files=[...e.target.files];e.target.value='';if(!files.length)return;try{for(let file of files){let rows=parseCSV((await file.text()).replace(/^\ufeff/,''));let head=rows.shift().map(x=>x.trim());if(head.includes('account_id')&&head.includes('opening_balance')){let add=rows.map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]||'']))).filter(x=>x.account_id&&x.name);for(let x of add)if(!db.accounts.some(a=>a.id===x.account_id))db.accounts.push({id:x.account_id,name:x.name,type:x.type||'other',opening:Number(x.opening_balance)||0})}else if(head.includes('created_at')&&head.includes('to_account_id')){let add=rows.map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]||'']))).filter(x=>x.id&&x.account_id&&x.amount);for(let x of add)if(!db.transactions.some(t=>t.id===x.id))db.transactions.push({id:x.id,date:x.date,type:x.type,amount:Number(x.amount),account:x.account_id,to:x.to_account_id,category:x.category,description:x.description,status:x.status||'active',created:Number(x.created_at)||Date.now()})}else{toast(tr('badCsv'));return}}persist();render();toast(tr('imported'))}catch(err){toast(tr('readFail'))}}
+function showReport(){let m=monthTx(),inc=m.filter(t=>t.type==='income').reduce((s,t)=>s+ +t.amount,0),out=m.filter(t=>t.type==='expense').reduce((s,t)=>s+ +t.amount,0),groups={};m.filter(t=>t.type==='expense').forEach(t=>groups[t.category]=(groups[t.category]||0)+ +t.amount);let entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);document.getElementById('reportContent').innerHTML=`<div class="reportrow"><span>${tr('reportIncome')}</span><b class="positive">${money(inc)} ${tr('currency')}</b></div><div class="reportrow"><span>${tr('reportExpense')}</span><b class="negative">${money(out)} ${tr('currency')}</b></div><div class="reportrow"><span>${tr('reportNet')}</span><b>${money(inc-out)} ${tr('currency')}</b></div><h4 style="font-size:12px;margin:18px 0 8px">${tr('byCategory')}</h4>${entries.length?entries.map(([k,v])=>`<div class="reportrow"><span>${escapeHtml(k)}</span><b>${money(v)} ${tr('currency')}</b></div>`).join(''):'<div class="empty">'+tr('noExpenses')+'</div>'}<p class="hint">${tr('reportBasis')}</p>`;document.getElementById('reportModal').classList.add('show')}
+function confirmReset(){if(confirm(tr('resetAsk'))){db={accounts:[],transactions:[]};persist();render();toast(tr('cleared'))}}
+document.getElementById('languageSelect').value=lang;setLanguage(lang);
+// Optional deep link: ?quick=income | expense | transfer
+const quickType = new URLSearchParams(location.search).get('quick');
+if (['income','expense','transfer'].includes(quickType)) openTx(quickType);
+
+// Subtle mechanical glass-switch click. Audio is created only after a user gesture.
+let mechanicalAudio=null;
+function playMechanicalClick(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!mechanicalAudio)mechanicalAudio=new AC();
+    const ctx=mechanicalAudio;if(ctx.state==='suspended')ctx.resume();
+    const now=ctx.currentTime;
+    const make=(freq,type,peak,duration,detune=0)=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type=type;osc.frequency.setValueAtTime(freq,now);osc.detune.setValueAtTime(detune,now);
+      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(peak,now+.004);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+      osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.01);
+    };
+    make(1180,'square',.018,.022,-12);
+    make(420,'triangle',.026,.045);
+    make(170,'sine',.012,.055,-5);
+  }catch(e){}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b&&!b.disabled)playMechanicalClick();
+},true);
+
+</script>
+</body></html>
